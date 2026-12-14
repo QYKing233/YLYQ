@@ -41,7 +41,6 @@ class OLEDMonitor:
             'mem': self.executor.submit(psutil.virtual_memory),
             'temp': self.executor.submit(self._get_temp),
             'freq': self.executor.submit(lambda: psutil.cpu_freq().current),
-            'fan': self.executor.submit(self._get_fan),
             'disk': self.executor.submit(psutil.disk_usage, '/opt'),
             'net': self.executor.submit(self._get_network),
             'ip': self.executor.submit(self._get_ip),
@@ -52,12 +51,6 @@ class OLEDMonitor:
     def _get_temp():
         with open("/sys/class/thermal/thermal_zone0/temp") as temp:
             return float(temp.read()) / 1000
-
-    @staticmethod
-    def _get_fan():
-        result = subprocess.run(["cat", "/sys/class/gpio/gpio74/value"],
-                                capture_output=True, text=True)
-        return int(result.stdout)
 
     @staticmethod
     def _get_network():
@@ -80,9 +73,6 @@ class OLEDMonitor:
     def _display(self, data):
         """显示核心方法"""
         with canvas(self.device) as draw:
-            # 状态栏
-            if data['fan'] == 1:
-                draw.text((0, 0), f"{'*':>21}", fill=255, font=self.font)
             # 主体信息
             draw.text((2, 0), f"REC:{data['net'][0]}", fill=255, font=self.font)
             draw.text((2, 11), f"SEN:{data['net'][1]}", fill=255, font=self.font)
@@ -102,6 +92,7 @@ class OLEDMonitor:
 
     def run(self):
         """主运行逻辑"""
+        self.device.clear()
         # 显示启动画面
         with canvas(self.device) as draw:
             draw.bitmap((0, 0), self.boot, fill=255)
