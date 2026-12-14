@@ -109,7 +109,10 @@ class OLEDMonitor:
                 if self.counter >= 60:  # 60s
                     with canvas(self.device) as draw:
                         draw.bitmap((0, 0), self.logo, fill=255)
-                        draw.text((24, 54), "O P E N W R T", fill=255, font=self.font)
+                        text = "O R A N G E P I"
+                        text_width = int(draw.textlength(text, font=self.font))
+                        x_center = (128 - text_width) // 2
+                        draw.text((x_center, 55), text, fill=255, font=self.font)
                     self.device.show()
                     time.sleep(10)
                     self._shutdown()
