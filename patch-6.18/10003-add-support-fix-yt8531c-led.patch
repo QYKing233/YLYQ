@@ -1,0 +1,14 @@
+Index: linux-6.18.67/drivers/net/phy/motorcomm.c
+===================================================================
+--- linux-6.18.67.orig/drivers/net/phy/motorcomm.c
++++ linux-6.18.67/drivers/net/phy/motorcomm.c
+@@ -3051,6 +3051,9 @@ static struct phy_driver motorcomm_phy_d
+ 		.resume		= genphy_resume,
+ 		.get_wol	= ytphy_get_wol,
+ 		.set_wol	= yt8531_set_wol,
++		.led_hw_is_supported = yt8521_led_hw_is_supported,
++		.led_hw_control_set = yt8521_led_hw_control_set,
++		.led_hw_control_get = yt8521_led_hw_control_get,
+ 		.link_change_notify = yt8531_link_change_notify,
+ 	},
+ 	{

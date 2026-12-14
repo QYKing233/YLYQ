@@ -1,0 +1,14 @@
+Index: linux-6.18.67/arch/arm64/boot/dts/allwinner/sun50i-h618-orangepi-zero3.dts
+===================================================================
+--- linux-6.18.67.orig/arch/arm64/boot/dts/allwinner/sun50i-h618-orangepi-zero3.dts
++++ linux-6.18.67/arch/arm64/boot/dts/allwinner/sun50i-h618-orangepi-zero3.dts
+@@ -130,3 +130,9 @@
+ 	pinctrl-0 = <&pwm2_pin>;
+ 	status = "okay";
+ };
++
++&i2c3 {
++	pinctrl-names = "default";
++	pinctrl-0 = <&i2c3_ph_pins>;
++	status = "okay";
++};
